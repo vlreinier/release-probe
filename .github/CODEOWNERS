@@ -1,0 +1,5 @@
+# The release managers own what runs with the signing key (terp-framework ADR 0228 decision 2):
+# the workflows, and the files that pin the app's dependencies.
+/.github/        @vlreinier
+/pyproject.toml  @vlreinier
+/uv.lock         @vlreinier
