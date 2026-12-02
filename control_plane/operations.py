@@ -1,0 +1,53 @@
+"""What every route does — declared once (ADR 0102).
+
+Mirrors the event and job catalogs: a route declares the operation it performs,
+and the control plane holds the one catalog those declarations are checked
+against at boot. A capability declares its own operations *inside* its package
+(it cannot reach into this app's control plane) and publishes them as one set;
+this file folds every capability this app mounts into the single catalog below.
+
+**Fold a capability in by splatting its set, never by naming its operations**
+(ADR 0124). `*AUTH_OPERATIONS` grows when a release adds a route to the auth
+capability, so this catalog grows with it and the app keeps booting. Listing the
+constants one by one instead makes this file an inventory of somebody else's
+routes: the day a release adds one, a `STRICT` catalog refuses the boot and the
+only repair is to read the capability's source and copy the new name out of it.
+
+**Your own routes are declared next door, in `app_operations.py`, and folded in
+here the same way** (ADR 0130). This file is template-owned, so a release that
+adds a capability or corrects the folding rule reaches your app through a
+re-render — and while your operations lived here too, every `copier update`
+produced a merge conflict in the one file an upgrade was designed not to make you
+edit. `app_operations.py` is seeded once and never rewritten, so the split is what
+makes the re-render a delivery instead of a negotiation.
+"""
+
+from __future__ import annotations
+
+from terp.core import OperationCatalog
+
+from terp.capabilities.access import ACCESS_OPERATIONS
+from terp.capabilities.audit import AUDIT_OPERATIONS
+from terp.capabilities.auth import AUTH_OPERATIONS
+from terp.capabilities.groups import GROUPS_OPERATIONS
+from terp.capabilities.users import USERS_OPERATIONS
+
+from control_plane.app_operations import APP_OPERATIONS
+
+operation_catalog = OperationCatalog(
+    operations=(
+        # What this app itself does — declared in app_operations.py, which no
+        # upgrade rewrites.
+        *APP_OPERATIONS,
+        # Signing in, staying signed in, signing out.
+        *AUTH_OPERATIONS,
+        # Who exists, and what they may do.
+        *USERS_OPERATIONS,
+        *GROUPS_OPERATIONS,
+        *ACCESS_OPERATIONS,
+        # What happened.
+        *AUDIT_OPERATIONS,
+    )
+)
+
+__all__ = ["operation_catalog"]

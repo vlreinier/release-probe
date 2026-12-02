@@ -1,0 +1,43 @@
+# The other half of the digest pins in workflows/ci.yml.
+#
+# Every `uses:` there names a commit rather than a tag, so a moved tag cannot
+# change what runs inside your CI with your repository checked out. That freezes
+# each pin at whatever was current the day your project was generated, which is
+# only an improvement while something moves it forward — pinning without an
+# updater trades a live supply-chain risk for a stale one. This file is what
+# moves them, as reviewable pull requests you merge like any other change.
+#
+# Grouped weekly on purpose: one pull request per package buries the one that
+# matters, and a security update nobody reads is not an update.
+#
+# Yours to edit. Add an ecosystem when you add a surface (a second frontend, say);
+# widen the schedule if weekly is too much noise for your team. What you should
+# not do is delete it while the pins stay — that combination is strictly worse
+# than never having pinned at all.
+#
+# There is no `docker` entry, on purpose (ADR 0187). The production images'
+# bases are pinned by digest from terp-arch's base-image table, and a framework
+# release moves them: under "build": "generated" the generator writes them, and
+# a pull request that edited a generated file would only turn
+# `terp verify --only generated` red. Under "build": "own" the Dockerfiles are
+# yours, and so is adding the entry back.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Your Python dependencies, including the pinned `terp-*` distributions. Terp
+  # releases in lockstep, so these arrive as one grouped pull request rather than
+  # one per distribution — and they must be adopted together.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      python-deps:
+        patterns: ["*"]

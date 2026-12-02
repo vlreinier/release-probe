@@ -1,0 +1,35 @@
+"""Idempotent demo seed for Release Probe — ``terp seed`` runs :func:`seed`.
+
+Provisions a first administrator so the app is loginnable. Dev / demo only
+(``terp seed`` refuses to run when ``ENVIRONMENT=production`` — bootstrap a real
+admin with ``terp user create``). When your first module lands, extend this to
+seed whatever makes the app useful to work on (create rows through the module's
+real audited service, never with raw SQL).
+
+Keep it deterministic as it grows: a second run on the same database writes
+nothing, so a container may seed on every boot, and two fresh databases it seeds
+hold the same business data. Look each row up by its natural key before creating
+it, as ``ensure_user`` does, and never read the clock or a random value;
+``terp guide testing`` shows the ``seed_checksum`` test that proves both.
+"""
+
+from __future__ import annotations
+
+from sqlmodel import Session
+
+from terp.core import Roles
+
+from terp.capabilities.users import UsersService
+
+_ADMIN_EMAIL = "admin@example.test"
+
+
+def seed(session: Session) -> str:
+    """Populate a fresh database with a usable admin (idempotent)."""
+    users = UsersService()
+    # The framework's demo login, the one the dev sign-in fills in: this file holds no
+    # credential, and production refuses that password wherever one is set. Seed further
+    # users with ensure_demo_user too, or through the module services with passwords of
+    # their own, which `no_hardcoded_credentials` holds to the app's budget (ADR 0136).
+    users.ensure_demo_user(session, email=_ADMIN_EMAIL, role=int(Roles.ADMIN))
+    return f"seeded admin ({_ADMIN_EMAIL})"

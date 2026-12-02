@@ -1,0 +1,56 @@
+# What may not be committed may not be baked into an image either: every pattern here
+# but the generated files at the end is in .dockerignore too, matching the same paths,
+# and the framework's template tests hold the two files together.
+
+# Local environment overrides — never commit (a real .env may hold SECRET_KEY).
+# The tracked template is `.env.example`.
+.env
+.env.*
+!.env.example
+!.env.example.jinja
+# Rendered app-declared variables (environment.schema.json) — may hold secrets.
+.app.env
+# Per-service renders (a declaration scoped with "services"). A SEPARATE pattern
+# because `.app.env` above is an exact name, not a glob: it does not match
+# `.app.worker.env`, so without this line the one file that exists to hold a single
+# worker's credentials would be the one file in the seam that gets committed.
+# `.app.env.example` stays tracked -- it does not end in `.env`, so neither line
+# claims it.
+.app.*.env
+
+# Local data: a development database is often a copy of a real one, and SQLite keeps
+# part of it beside the file (-journal, -wal, -shm). var/ is where the files
+# capability stores uploads when the app runs outside Docker (var/files).
+*.db
+*.db-*
+*.sqlite3
+*.sqlite3-*
+/var/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node / frontend build output
+node_modules/
+frontend/dist/
+
+# Test output: the conformance suite's traces and report, and coverage data.
+/conformance/test-results/
+/conformance/playwright-report/
+/frontend/coverage/
+/.coverage
+/.coverage.*
+/htmlcov/
+
+# Generated: the typed client, from the app's OpenAPI document
+# (`npm --prefix frontend run generate`). Regenerated, never hand-edited.
+#
+# The document itself, `openapi.json`, is deliberately NOT ignored: committed, it is the
+# app's API contract, the file a native client or a site in another repository pins, and
+# `terp verify` holds it to the API the app serves (ADR 0194). `uv run terp openapi`
+# regenerates it in the same change as the API it describes. To opt out of the check,
+# untrack the file (`git rm --cached openapi.json`) and list /openapi.json here again: a
+# committed file git still tracks is held to the app whatever this file says.
+frontend/src/api/
