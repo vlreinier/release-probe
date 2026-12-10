@@ -61,7 +61,7 @@ jobs:
       # the URL points at the maintenance database rather than at one they share.
       TERP_TEST_POSTGRES_URL: postgresql+psycopg://postgres:postgres@localhost:5432/postgres
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # The checkout does not leave a credential behind in .git/config. Nothing
           # here pushes, and a persisted token is readable by every later step —
@@ -72,7 +72,7 @@ jobs:
           # still in the history, and that is the shape the incident usually takes. A
           # shallow clone would scan one commit and report clean.
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       # The committed lock, installed exactly: the gate proves the same dependency set
       # the production image installs (`uv sync --locked --no-dev` in the Dockerfile), and
       # a lock that has drifted from its manifest fails here, naming the command that
