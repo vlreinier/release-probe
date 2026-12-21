@@ -25,7 +25,8 @@ project's Python live in the local `.venv`, not on the global PATH — a bare `t
 or `python` will not resolve.
 
 - **`uv run terp guide`** / **`uv run terp guide <topic>`** — the authoring guide.
-  Topics: access, aggregates, append-only, capability, changelog, dataview, dependencies,
+  Run `uv run terp guide --list --format json` for the installed topic index.
+  Topics: access, aggregates, append-only, business-rules, capability, changelog, dataview, dependencies,
     dependency-hygiene, deployment, design, environment, events, files, forms, frontend, idempotency,
     jobs, layouts, leases, logging, mail, maintenance, migrations, module, operations, outbox,
     ownership, package-boundaries, passwords, permissions, personal-data, policy, realtime,
@@ -75,13 +76,33 @@ or `python` will not resolve.
 - **`uv run terp new module <name>`** — scaffold the five slots.
   **`uv run terp inspect control-plane`** — your roles, permissions, and per-module
   authority map.
-- **`authz-surface.json`** — which role reaches which route, pinned (ADR 0209). Never write
+- **`authz-surface.json`** — which role reaches which route (ADR 0209), who sees and
+  changes each table's rows, and which routes return personal data (ADR 0238), pinned. Never write
   it again to turn `uv run terp verify` green: a change to who can reach what is a
   person's decision (in Terp Studio, the app's owner approves it), and the file records
   what they approved. A route the check cannot place is code to fix: declare it on the
   module's own router. The deployed app compares the routes it serves with this file when
   it starts, and does not start on a difference (ADR 0212), so the file moves in the same
   change as the code it describes.
+- Before adding a service branch for a row invariant, calculated column or status move,
+  run `uv run terp guide business-rules`. Bind supported decisions on the table and use a
+  custom service for other logic. Inspect the live rules with `uv run terp inspect schema --format surface`.
+  Run `uv run terp verify --only rule-bounds` after changing decimal limits. Review the
+  named rules with their owner if the highest floor exceeds the lowest ceiling.
+- Compare changes with the business owner before updating `rules-surface.json`. Never
+  regenerate the pin or write an approval to clear a check. Only the business owner
+  records acceptance or retirement of the exact revision in `rules-approvals.json`.
+  Require owner review of that file in repository settings. The deployed app compares the
+  rules it declares with `rules-surface.json` when it starts, and does not start on a
+  difference (ADR 0231).
+- A module's manifest says which business decisions its owner reviews (`decisions=` on its
+  `ModuleSpec`, ADR 0233): `Decisions(...)` names each rule its tables declare and each
+  decision made in code as `Custom(...)`, while `Decisions.selective()` and
+  `Decisions.code_only()` claim less. `uv run terp new module` writes `Decisions()`, unless
+  `[tool.terp] decisions` in `pyproject.toml` records another level: when you declare a rule
+  or make a business decision in Python, name it there in the same change. `uv run terp inspect decisions` shows them. Taking a decision out of a
+  set, or lowering a module's level, takes it out of the owner's review: that is the owner's
+  call, never a way to clear a refusal.
 
 ## Runtime environment variables
 
@@ -152,7 +173,7 @@ Or run the halves individually (useful for narrower reruns while iterating):
 uv run pytest                         # backend gate (architecture, migrations, mounted modules)
 ```
 
-Six of the profile's checks ask questions the test suite cannot, and each of them
+Seven of the profile's checks ask questions the test suite cannot, and each of them
 reddens for a reason no test failure will explain:
 
 - `production-readiness` — would this app boot in production? Three refusals are
@@ -183,6 +204,12 @@ reddens for a reason no test failure will explain:
   copy that is not the render is red, and so is a `deploy_build` in `.copier-answers.yml`
   that disagrees. `uv run terp deployment adopt --build generated` (or `--build own`, back)
   moves the app between the two states and writes both files. Silent for any other state.
+- `diff-mutation` — would a test notice each line this change writes going wrong? It
+  runs mutmut on the functions the change writes and is red for every mutant on a
+  changed line that no test fails on, naming the line and showing the mutant. Write the
+  test that tells the two apart. `# pragma: no mutate` is a person's decision, never
+  yours: it stands only beside a counted `# arch-allow-no-mutation-pragmas` marker, and
+  its `block`, `start` and `end` forms not at all (`uv run terp guide testing`).
 
 
 Two boundaries are never autonomous agent decisions:
@@ -260,6 +287,15 @@ Two boundaries are never autonomous agent decisions:
    service; the README's "Releases" section says how to set it up. Never give its jobs a credential they
    do not hold today, never put a private key in a secret, and never add a step that runs
    the app's code to `sign`, the one job that reaches the key.
+15. **Every table says who sees and changes its rows.** Declare
+   `row_access: ClassVar[RowAccess]` on the table class itself: `RowAccess.owner()` when
+   each row is one person's (compose `OwnedMixin`; `seen_by=Roles.ADMIN` lets a role read
+   every row), `RowAccess.owner_writes(reason="...")` when everyone reads and only the
+   owner changes, `RowAccess.shared(reason="...")` when no row has an owner. A wider form's
+   reason is a sentence in a string literal. The gate refuses a table that declares none
+   (`tables_declare_row_access`, no opt-out marker), and `create_app` will not start while
+   a table a module's declared service binds declares none.
+   `terp scaffold` writes the form its profile means. `uv run terp guide ownership`.
 
 Add a module: `uv run terp new module <name>` → fill the slots → **mount it in
 `app/main.py`** (import its `module`, add it to the `modules` list — unmounted

@@ -10,14 +10,15 @@ uv sync                               # backend deps (creates ./.venv and uv.loc
 uv run terp deployment render         # the production build files, from deployment.json
 # who can reach which route, pinned: write it once and commit it
 uv run terp inspect access --app app.main:build --format surface > authz-surface.json
-uv run terp check --budget escape-hatch-budget.json   # the architecture gate (== CI)
+uv run terp check --budget escape-hatch-budget.json   # the architecture gate; CI runs it inside terp verify --profile full
 uv run terp dev                       # runs the API (:22100); this app has no frontend of its own
 ```
 
 Backend commands run through `uv run …` — the `terp` CLI and the project's Python
 live in the local `.venv`, not on the global PATH.
 
-**Commit `authz-surface.json`.** It records which role reaches which route (ADR 0209), and
+**Commit `authz-surface.json`.** It records which role reaches which route (ADR 0209), who
+sees and changes each table's rows, and which routes return personal data (ADR 0238), and
 `uv run terp verify` refuses a change to that the file does not record, naming each one as a
 widening or a narrowing. Write the file again, with the command above, only once a person
 has approved what changed, and in the same change, so the diff shows what they approved.
