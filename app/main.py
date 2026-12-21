@@ -18,13 +18,14 @@ from terp.core import create_app, get_settings
 from terp.migrations import assert_migrations_current
 
 from app.auth import login_module, me_module, principal_provider
+from app.modules.proofs.module import module as proofs_module
 from control_plane import control_plane
 
 
 def build():
     # The same modules in every environment: a module is listed here always, never added
     # under a setting (terp guide capability).
-    modules = [login_module, me_module]
+    modules = [login_module, me_module, proofs_module]
     migrations_current = functools.partial(
         assert_migrations_current,
         app_root=pathlib.Path(__file__).resolve().parent,
