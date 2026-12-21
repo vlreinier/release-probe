@@ -46,7 +46,7 @@ test("the seeded admin can sign in and sign out", async ({ page }) => {
 test("the expected build serves the application and protects the proof route", async ({ page }) => {
   const response = await page.goto("/");
   expect(response?.ok()).toBe(true);
-  await expect(page.locator('meta[name="release-probe"]')).toHaveAttribute("content", "0.3.0");
+  await expect(page.locator('meta[name="release-probe"]')).toHaveAttribute("content", "0.3.1");
   const proof = await page.request.get("/api/v1/proofs/");
   expect(proof.status()).toBe(401);
 });

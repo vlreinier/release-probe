@@ -1225,7 +1225,7 @@ wheels = [
 
 [[package]]
 name = "release-probe"
-version = "0.3.0"
+version = "0.3.1"
 source = { editable = "." }
 dependencies = [
     { name = "psycopg", extra = ["binary"] },
@@ -1256,15 +1256,15 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "psycopg", extras = ["binary"], specifier = ">=3.2" },
-    { name = "terp-cap-access", specifier = "==0.52.0" },
-    { name = "terp-cap-audit", specifier = "==0.52.0" },
-    { name = "terp-cap-auth", specifier = "==0.52.0" },
-    { name = "terp-cap-groups", specifier = "==0.52.0" },
-    { name = "terp-cap-identity", specifier = "==0.52.0" },
-    { name = "terp-cap-users", specifier = "==0.52.0" },
-    { name = "terp-cli", specifier = "==0.52.0" },
-    { name = "terp-core", specifier = "==0.52.0" },
-    { name = "terp-migrations", specifier = "==0.52.0" },
+    { name = "terp-cap-access", specifier = "==0.53.0" },
+    { name = "terp-cap-audit", specifier = "==0.53.0" },
+    { name = "terp-cap-auth", specifier = "==0.53.0" },
+    { name = "terp-cap-groups", specifier = "==0.53.0" },
+    { name = "terp-cap-identity", specifier = "==0.53.0" },
+    { name = "terp-cap-users", specifier = "==0.53.0" },
+    { name = "terp-cli", specifier = "==0.53.0" },
+    { name = "terp-core", specifier = "==0.53.0" },
+    { name = "terp-migrations", specifier = "==0.53.0" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.30" },
 ]
 
@@ -1276,8 +1276,8 @@ dev = [
     { name = "pytest", specifier = ">=8.0" },
     { name = "pytest-cov", specifier = ">=5.0" },
     { name = "ruff", specifier = ">=0.6" },
-    { name = "terp-arch", specifier = "==0.52.0" },
-    { name = "terp-cap-egress", specifier = "==0.52.0" },
+    { name = "terp-arch", specifier = "==0.53.0" },
+    { name = "terp-cap-egress", specifier = "==0.53.0" },
 ]
 
 [[package]]
@@ -1569,111 +1569,111 @@ wheels = [
 
 [[package]]
 name = "terp-arch"
-version = "0.52.0"
+version = "0.53.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fe/d0/ab4d6ec1830fa6ad9337a508f3cb2564a70b4b2a5aad58d5f9c6c4e7ea0a/terp_arch-0.52.0.tar.gz", hash = "sha256:e4ad47e85ad276aa52917fb8e08e5facafb7fc8a57c1010240d08eec741d9190", size = 329339, upload-time = "2026-12-08T11:58:27.127Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/89/c6/058a430ba48a90db7525b8e6571a09bf86a37e7348d4bc27dc27a43ed527/terp_arch-0.53.0.tar.gz", hash = "sha256:bc68544cd0ed94275e40a895d7cccad6992a489565d4269c918e4a6c98edd849", size = 338597, upload-time = "2026-12-21T21:01:32.415Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/65/bc/6e00006d9b1e4f8971f91310b6b3e474aa99a919b52ddc6f492f559852f5/terp_arch-0.52.0-py3-none-any.whl", hash = "sha256:cd60b7c8f768e0d3a28e504d1f3783a9b2032c3966273bd81b9698a5905fe184", size = 435293, upload-time = "2026-12-08T11:57:59.788Z" },
+    { url = "https://files.pythonhosted.org/packages/11/b6/1f01b7f3e4b50feb8b92121f1008ac360d838b6a6f9be92afcaf9674c90e/terp_arch-0.53.0-py3-none-any.whl", hash = "sha256:90ebba65042aaf7c20b7995c6f13ec4bbe109907d7f66ccf3355c84fe9dc532b", size = 447189, upload-time = "2026-12-21T21:01:00.221Z" },
 ]
 
 [[package]]
 name = "terp-cap-access"
-version = "0.52.0"
+version = "0.53.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "terp-core" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2f/af/7e9d73ded7a630aa1a2ac983fca5661ac7caeb544691eb4087d609a272b7/terp_cap_access-0.52.0.tar.gz", hash = "sha256:3a4e0220482687c33ceff14e92e23f39de4effbf0000e1e982a1925534c44efe", size = 21271, upload-time = "2026-12-08T11:58:28.144Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/51/4b/c93f0d7cb69a1d2c5e5e725413baa871ebd465b5f65f8fcc91e994ba39ae/terp_cap_access-0.53.0.tar.gz", hash = "sha256:c9fd28cd27b79c4ee9c50440e40de9eaf4f955f64c6cea72365ba73b3575bf96", size = 21338, upload-time = "2026-12-21T21:01:33.334Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/53/24/0fe2a40ff1513650a8280449927cecb42fea435e32c002c05642532f90ce/terp_cap_access-0.52.0-py3-none-any.whl", hash = "sha256:074079a988eb27603bb85fc2b01da33dd0bedff97f55024ba10b5f1698fd13b0", size = 27049, upload-time = "2026-12-08T11:58:01.189Z" },
+    { url = "https://files.pythonhosted.org/packages/99/62/44153e303d573aadded616d8665ef32f1deed9e78287adc6b92600f065aa/terp_cap_access-0.53.0-py3-none-any.whl", hash = "sha256:b63d47f44c645a606639dfb061c36e9da872960ad5e28564b9c8ce7808a580da", size = 27101, upload-time = "2026-12-21T21:01:01.671Z" },
 ]
 
 [[package]]
 name = "terp-cap-audit"
-version = "0.52.0"
+version = "0.53.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "terp-core" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3c/b4/b12a4e73281880c1d41792ec649b9254b45021aca984723a9320914b978d/terp_cap_audit-0.52.0.tar.gz", hash = "sha256:c970ad66a178c93e07561de3fbe041c1f97fb48365e01abc47443fa7cb47fe0c", size = 10553, upload-time = "2026-12-08T11:58:28.833Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ae/80/084f441bea31f61fd908bcdcace8bdfb585e82837f9eb90339c0550191a9/terp_cap_audit-0.53.0.tar.gz", hash = "sha256:15ace7bcd05d0bcb57360cc8a29b345e266ec359a01250961e50c8309cd5294c", size = 10553, upload-time = "2026-12-21T21:01:34.184Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/76/58/757d6383d60e5814515472ed7a941eb54b1b00ca28184d54ed1151ca7ed3/terp_cap_audit-0.52.0-py3-none-any.whl", hash = "sha256:992bb2c7ee85decfe63a8babec57c035e585cf3ef2df95c841ad26048bb07c07", size = 13921, upload-time = "2026-12-08T11:58:02.734Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/2b/bb1efdc2b65688d7952a7059805e01c07fcaf89173921daa9b4eb60f9440/terp_cap_audit-0.53.0-py3-none-any.whl", hash = "sha256:d3d417f6803cefc9bfbf3c0aaf43ad37c40e58d9505447d94c07dcf7ecad4c0e", size = 13922, upload-time = "2026-12-21T21:01:02.936Z" },
 ]
 
 [[package]]
 name = "terp-cap-auth"
-version = "0.52.0"
+version = "0.53.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pwdlib", extra = ["argon2"] },
     { name = "pyjwt" },
     { name = "terp-core" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/93/de/690448a615f51a48abd9d94e08f122b87272f9d7006fbd14c80699145f4e/terp_cap_auth-0.52.0.tar.gz", hash = "sha256:d5a67a566c3abbbe7f363ad7c5712a8d66052d0c88cef542fbcbadc0c38fd9ef", size = 30221, upload-time = "2026-12-08T11:58:29.506Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/28/51/d17456a835ed23399b1ea877c2f2e6e7d167b16c514bca8466e52929d979/terp_cap_auth-0.53.0.tar.gz", hash = "sha256:83d4afb397c0850a5eed4e90121d47f01c8f20e85b976e6b67b296ddb027f96b", size = 30268, upload-time = "2026-12-21T21:01:34.987Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4d/71/78679cf2ef7ef724119437b6bf582d4e13320ad9646506fc56f961f26039/terp_cap_auth-0.52.0-py3-none-any.whl", hash = "sha256:89e70f35310bf17cfa6ebe017f928f75d01a9c759fbc027866ceee5a161235c3", size = 38081, upload-time = "2026-12-08T11:58:03.712Z" },
+    { url = "https://files.pythonhosted.org/packages/62/54/723d653f2cdff44227f6807b7a738b0e44ed08a8b991515c08538b8cf0f1/terp_cap_auth-0.53.0-py3-none-any.whl", hash = "sha256:74846305feddfbbdf596a5a6505b3e7aa467c0808f7aa473a64ecebd9644ed4f", size = 38131, upload-time = "2026-12-21T21:01:04.323Z" },
 ]
 
 [[package]]
 name = "terp-cap-egress"
-version = "0.52.0"
+version = "0.53.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpcore" },
     { name = "httpx" },
     { name = "terp-core" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1f/20/7800e8c43d128a70be861e41c592023a799ff6d587b2d8add866d3cc8d6d/terp_cap_egress-0.52.0.tar.gz", hash = "sha256:bfee7dad5ddfa1121c3017eec7a3346d28775c7ade5a36ae70ef13767bd28101", size = 19701, upload-time = "2026-12-08T11:58:30.429Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e6/24/d99a7d3d3a1e230b64057d9f343dc404b7df58c82915c8a33ea338ffff29/terp_cap_egress-0.53.0.tar.gz", hash = "sha256:d531f14be17b6be9a08802280e9c04cab2e91b6421e19366a6d152122f84eada", size = 29126, upload-time = "2026-12-21T21:01:35.832Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/45/a4/47e11944751d81f1638e2f3d1d8777463874231f96b5e72aad100a0b5160/terp_cap_egress-0.52.0-py3-none-any.whl", hash = "sha256:73e9d8592ecaaf9a272ddfade1aeb7a60d8b212d272583365a8dd59745a4e913", size = 22082, upload-time = "2026-12-08T11:58:04.69Z" },
+    { url = "https://files.pythonhosted.org/packages/01/6d/d08916fcc84bbca89bd77959c94c1bec1d767d8b884270e2bc00d9b8b312/terp_cap_egress-0.53.0-py3-none-any.whl", hash = "sha256:30dea3422dd6a97b8899f66b64d4c35cc69edd7740c9c5172f7f7873004b24d9", size = 32921, upload-time = "2026-12-21T21:01:05.569Z" },
 ]
 
 [[package]]
 name = "terp-cap-groups"
-version = "0.52.0"
+version = "0.53.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "terp-cap-access" },
     { name = "terp-cap-identity" },
     { name = "terp-core" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/55/e6/5093e317a8f00185f9ee281423380ff860ffc58aa7bc399ec0759a4217bd/terp_cap_groups-0.52.0.tar.gz", hash = "sha256:8ec90e813590b462cc9fe5195243ac02e0d28e86fa7b8d746393305dc392bec5", size = 9876, upload-time = "2026-12-08T11:58:32.676Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/db/53/8ca995fb44f064aeaf4b1e0e8d3bc9af750eec6381e16f512ddd1f414b51/terp_cap_groups-0.53.0.tar.gz", hash = "sha256:6aa594b6343c6ccd41a176ad6be765927ce2cb83404af0035c97dc5280634da6", size = 9890, upload-time = "2026-12-21T21:01:38.303Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/53/20/8517510ab8687ad3c2cdb1f69e72316ad8bcdea8811099b1f62f4b25a76a/terp_cap_groups-0.52.0-py3-none-any.whl", hash = "sha256:59a901ab92678ff288f3a9aa061e38b27c6d734e37b419b75919ae37928e4b98", size = 12553, upload-time = "2026-12-08T11:58:08.168Z" },
+    { url = "https://files.pythonhosted.org/packages/3a/ac/8b5fa7c01a898f98b84056e4094c1cafd60d425b4bbc9a51f5b9eb222213/terp_cap_groups-0.53.0-py3-none-any.whl", hash = "sha256:3c42c2a73dcee74bd24fa05ec70440828e1414f628a74044de0575a4951a8415", size = 12562, upload-time = "2026-12-21T21:01:09.236Z" },
 ]
 
 [[package]]
 name = "terp-cap-identity"
-version = "0.52.0"
+version = "0.53.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "terp-cap-auth" },
     { name = "terp-core" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/60/9f/9248c791a795c28a3c330118e4accd4607d607a86a891aeefb05f23cb78d/terp_cap_identity-0.52.0.tar.gz", hash = "sha256:7e4ff56a49b7660ed40cfe6295e5a9a30fcfd1fe02ddfa02006ea39a3488dc7a", size = 22875, upload-time = "2026-12-08T11:58:33.483Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2c/62/9ffddebf93a82bfcae898bbe8b9ea34af4230f55e18c14acbe4e4bb0b8b5/terp_cap_identity-0.53.0.tar.gz", hash = "sha256:8a29350b887675cb1776d34b6c7f066e734c112b8c746bc1aa51bcdc82e7afc5", size = 22879, upload-time = "2026-12-21T21:01:39.091Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bb/c8/04d16fad6342ee6160a972b34b055ccb06502611b54dc8cbd809652fff65/terp_cap_identity-0.52.0-py3-none-any.whl", hash = "sha256:f7e076f7649603d75b15eb552319fad0778d8487591a0d499c5fd9f55089fd31", size = 31826, upload-time = "2026-12-08T11:58:09.097Z" },
+    { url = "https://files.pythonhosted.org/packages/bd/fa/c308cc4787c00486de0adcaca7ecef7833c97832368e37770911a7ec312f/terp_cap_identity-0.53.0-py3-none-any.whl", hash = "sha256:d190e4c93d89ea06bf342ced24e0f86a14a8ee89433fa494935c119c3d4c5883", size = 31844, upload-time = "2026-12-21T21:01:10.425Z" },
 ]
 
 [[package]]
 name = "terp-cap-mail"
-version = "0.52.0"
+version = "0.53.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
     { name = "terp-core" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/16/5f/0c1065735f690cb3a240a36d297ac98b0da4c675f3c336f392024284cddd/terp_cap_mail-0.52.0.tar.gz", hash = "sha256:a6b7376d2e366dab46a9cc26b82ef768014c7566d8dc2b59c6d6bfbd9a0bacb2", size = 19070, upload-time = "2026-12-08T11:58:35.573Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/74/d2/e2d1a54b49fca3d1e99c6b87c792515862e1487fb1bfaa2ba7ef7e1fb0e9/terp_cap_mail-0.53.0.tar.gz", hash = "sha256:efda16da140d533d08c2e7b4423ebf335f13332af51c063207adddfeb56b06fe", size = 19086, upload-time = "2026-12-21T21:01:41.61Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/01/af/4d166c3e833ff80518631df088b3f308ba81a8ee950bb3b7212e290137a1/terp_cap_mail-0.52.0-py3-none-any.whl", hash = "sha256:bf497f86462b9f89cd7e4bb05269a5486928b83fec7ea8877d7e283d9abc0fb5", size = 22022, upload-time = "2026-12-08T11:58:12.092Z" },
+    { url = "https://files.pythonhosted.org/packages/d1/4d/ee244b73be3637bb7e60326eba975b155701003bcbc3b8ba1871be59aeab/terp_cap_mail-0.53.0-py3-none-any.whl", hash = "sha256:fb694166a9ae87169affc75700fe9fe5113f31dae4f9d358e389f192ff69de20", size = 22033, upload-time = "2026-12-21T21:01:13.81Z" },
 ]
 
 [[package]]
 name = "terp-cap-users"
-version = "0.52.0"
+version = "0.53.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
@@ -1682,31 +1682,34 @@ dependencies = [
     { name = "terp-cap-mail" },
     { name = "terp-core" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/91/52/17476a5d45a40e4a4adf111c062b8beaad2f678a2b5223bdac273e126348/terp_cap_users-0.52.0.tar.gz", hash = "sha256:71aa2f5477cbac847ec0fbc4d91db3fc048dbc5e32edc56f04bdb1a652faccdb", size = 21929, upload-time = "2026-12-08T11:58:42.921Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a5/ea/4f62c8d2d4e0ec65bf0142221eb5fe5397fb4d8a595342337af11c083440/terp_cap_users-0.53.0.tar.gz", hash = "sha256:15cf85ab4390d5487481bdb195e052c8f9dac77e38a4fdc7bb907a3dae3816b5", size = 22020, upload-time = "2026-12-21T21:01:50.004Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/08/f1/a59bc46458a16b706ffc4d8b3a3e7d4b64a6629bbaaf4baba8dd881ab70a/terp_cap_users-0.52.0-py3-none-any.whl", hash = "sha256:b85fedb030424760f88dba2de9c6ef87c9a49f0f9b7f6d0bc4b549d0cf083e33", size = 26421, upload-time = "2026-12-08T11:58:21.863Z" },
+    { url = "https://files.pythonhosted.org/packages/9d/e1/08802a17db7694d8e10ff8cb5ab7cc1c1f6c135c7c07f3b9b8a39a1322dd/terp_cap_users-0.53.0-py3-none-any.whl", hash = "sha256:4f6ea47b6be33a7960a9965bf1591539798d8d1a1c6ddb3d85e18501789434f1", size = 26530, upload-time = "2026-12-21T21:01:25.792Z" },
 ]
 
 [[package]]
 name = "terp-cli"
-version = "0.52.0"
+version = "0.53.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jsonschema" },
+    { name = "packaging" },
     { name = "pyyaml" },
     { name = "terp-arch" },
     { name = "terp-core" },
     { name = "terp-migrations" },
     { name = "terp-spec" },
+    { name = "tree-sitter" },
+    { name = "tree-sitter-typescript" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/22/07/d618786ac6293534d75175d66b67d4acec1bad20c9e402e784becd71168a/terp_cli-0.52.0.tar.gz", hash = "sha256:da9de43228454e66cab49d7dbc82d955779875efe03eff637807f9511565107e", size = 562835, upload-time = "2026-12-08T11:58:44.62Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9d/40/77217cd87fb8579fff65aecadc484cae3f65aa7338f0de4f4e1d5823bdd2/terp_cli-0.53.0.tar.gz", hash = "sha256:9ec2cc3cf96bed0649d8b42528415d41b8b9ae5e55611ae8eccf17e396f1a17d", size = 643224, upload-time = "2026-12-21T21:01:51.833Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/da/9e/684f9cb2c19d9a34683594e526ef52d2c117ef7ef0e3e71d1c27d40186b2/terp_cli-0.52.0-py3-none-any.whl", hash = "sha256:a01ca508ce22d20ffac0d40e839fc74a39f209cca13fb3cd825c4e1de182ac2e", size = 652011, upload-time = "2026-12-08T11:58:23.765Z" },
+    { url = "https://files.pythonhosted.org/packages/ea/31/4a327db87ab3231a419090d7ab278704729a06aa1c4aa2127069b43d1d4a/terp_cli-0.53.0-py3-none-any.whl", hash = "sha256:be06e1a37ba3f5dd9e923378c663ed45559cc13ea8989f1e397ffaed0c61c1d2", size = 748201, upload-time = "2026-12-21T21:01:28.098Z" },
 ]
 
 [[package]]
 name = "terp-core"
-version = "0.52.0"
+version = "0.53.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "fastapi" },
@@ -1716,31 +1719,31 @@ dependencies = [
     { name = "starlette" },
     { name = "tzdata" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/38/1d/0c8aff56e66f12e4ab348e27b05f16dea421d63bc776b7cffaa734cc8e34/terp_core-0.52.0.tar.gz", hash = "sha256:cdc23d5605d8a390b3119ca7d1017c72128a9586168b86f409b0a93bcf312739", size = 712586, upload-time = "2026-12-08T11:58:45.65Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/72/40/e65344e407f1c59e663bc3615aaa1dcd701b4c3bd6b4efdb44baf5c43f03/terp_core-0.53.0.tar.gz", hash = "sha256:ca9a44ec935905bbd1143bf5bed7ca5deceaa9008f8f2b8c9268909339c2f534", size = 739812, upload-time = "2026-12-21T21:01:53.02Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/61/cc/8c7d71021127c08f2dfaa71af0186db2f0fc04eb0a127f0a69e90e2048f7/terp_core-0.52.0-py3-none-any.whl", hash = "sha256:2bd58a9d6ce2072fa566558fb6b72c663197d7c7888c94c0c17e6fcb3e727458", size = 768977, upload-time = "2026-12-08T11:58:24.986Z" },
+    { url = "https://files.pythonhosted.org/packages/b2/4f/b459353276ebafa8f2726e7d15f65672393c26078b1f9f058c515ef9ead4/terp_core-0.53.0-py3-none-any.whl", hash = "sha256:c94e5adcdddcf843110849d8c4d34c364bd8a5606ad22bf83699b515c237ce1a", size = 799562, upload-time = "2026-12-21T21:01:29.717Z" },
 ]
 
 [[package]]
 name = "terp-migrations"
-version = "0.52.0"
+version = "0.53.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "alembic" },
     { name = "terp-core" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/34/4d/4f77303601c05c018a51834b210f8aa44126727a8f177fc58a20f7bae6a9/terp_migrations-0.52.0.tar.gz", hash = "sha256:a72aaa6b23049f715c6db660a61bac0257b52f09a48973001cb9b4bc8342603d", size = 56305, upload-time = "2026-12-08T11:58:46.666Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1a/c7/e73e8bc5ddd8d360aca2fc636be92db516c8ec7f4f81cb4a764fa8eb9db5/terp_migrations-0.53.0.tar.gz", hash = "sha256:b98bd85219409b73c6945943130b2ab21adfe382084aa0aee4b6d9c0f28cdafe", size = 56307, upload-time = "2026-12-21T21:01:54.057Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d7/50/5d7b10b5f3d022d60b70bd4a63ed19b5d9de100aadfde95e53a4a9c2f8b1/terp_migrations-0.52.0-py3-none-any.whl", hash = "sha256:5039b97909cb37988dff64843bb224eb0b46c5e2a1f22ee637f0aafe4e9c74b3", size = 64666, upload-time = "2026-12-08T11:58:26.134Z" },
+    { url = "https://files.pythonhosted.org/packages/f3/90/1427020abd279980503bbcf8a286c5f0d2627c073b4da11be14fd024c724/terp_migrations-0.53.0-py3-none-any.whl", hash = "sha256:e49d1df0240fd7b0fe09c2092cd7fe5737b3a958a8da6308cc61f3951f116c6b", size = 64666, upload-time = "2026-12-21T21:01:31.214Z" },
 ]
 
 [[package]]
 name = "terp-spec"
-version = "0.53.0"
+version = "0.55.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/78/60/902fe72933374304c1b1127ba3c1d71ffbc40eabecd10d65f8782e94abae/terp_spec-0.53.0.tar.gz", hash = "sha256:5a0c2e160ba68f3577c91fc121a7bf83c8ceb18c302c7db4716591752bcad139", size = 189034, upload-time = "2026-12-07T16:30:56.375Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fe/4b/dfab57fffeb24fe9fcdbabbbe0c653dec229d6c607c2fa71009458001ced/terp_spec-0.55.0.tar.gz", hash = "sha256:567e13e5d16ad37fc12165aa6b1cd8ef2801e4df0191d265de6555c0223a7326", size = 196338, upload-time = "2026-12-21T19:13:57.94Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2f/66/d12e7066c1b1a6a2f9b9dde754cb56ce328d8d6561edf5d5b35206e51c43/terp_spec-0.53.0-py3-none-any.whl", hash = "sha256:b80d1f6acf7647260dafe52e80fdf33dd46e86a803d5869766e207682b141758", size = 87100, upload-time = "2026-12-07T16:30:54.739Z" },
+    { url = "https://files.pythonhosted.org/packages/8e/16/561e27e4fd2b6872e3484b6a6ecbf9c63d7b2558c73ca65f2fa588483e52/terp_spec-0.55.0-py3-none-any.whl", hash = "sha256:462cc2ecbe52e8d1b93c23e5a24081216e7f6d92969fa5bdacf78a9d8fe5aa23", size = 89611, upload-time = "2026-12-21T19:13:56.921Z" },
 ]
 
 [[package]]
@@ -1812,6 +1815,53 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/1c/b8/63a75cfb27a17c38550e44025d3a6e7be64516fd8608a3b75703bf37d81b/tomli-2.5.0-cp315-cp315t-win_amd64.whl", hash = "sha256:f3fcbc57b1791fa6cbe5d8434179d51de12be1a4811469529f47f6e7487a2571", size = 117281, upload-time = "2026-10-07T12:23:34.648Z" },
     { url = "https://files.pythonhosted.org/packages/72/01/e8c1debb2173973372934c68fc8e46170ab60ef23ed4592dff4dec6e8993/tomli-2.5.0-cp315-cp315t-win_arm64.whl", hash = "sha256:d2ba24db8a9376921b5e87b4762b9adb0f3f1deaea68f2b8b0bb2c11efb9c3e7", size = 115069, upload-time = "2026-10-07T12:23:35.77Z" },
     { url = "https://files.pythonhosted.org/packages/60/3f/3e3f8fd0919249b0200c80fbc4f9a1e70be19f9883da71dfb7f8b9ab8aca/tomli-2.5.0-py3-none-any.whl", hash = "sha256:32a7b79ac57a2e83670ce329ccf675798bc5a2094783a63676866b70503f2e2b", size = 14765, upload-time = "2026-10-07T12:23:36.875Z" },
+]
+
+[[package]]
+name = "tree-sitter"
+version = "0.27.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/6f/ed/07c594be37b6fd8d4b43b1deb7acc03008a613bf0fa6e3e8576ebb5639fe/tree_sitter-0.27.0.tar.gz", hash = "sha256:5ac47f29033af9c01b034f79f0234cde40d73a36976bce05256b3dbf05a2db4b", size = 234895, upload-time = "2026-11-23T09:41:51.824Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/7d/b3/a05997ddaa7dd9fb15c0fa5b0b50230f20d7364a35f55fbd0606f13a01e8/tree_sitter-0.27.0-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:6cd5901c3982e6fc5375b1b05c864dcd83ab7d0e2f3bac6732479d2d35f3d35f", size = 157121, upload-time = "2026-11-23T09:41:29.16Z" },
+    { url = "https://files.pythonhosted.org/packages/04/58/3b1cb94da9966e8e22af72fc1f051ead41eda57a7ba78791e82d0bacb99f/tree_sitter-0.27.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:c0c37c91339c61f5fc19443f879e4ac7b627a4f1160f2bb0df5a2e068c8fe296", size = 147595, upload-time = "2026-11-23T09:41:30.017Z" },
+    { url = "https://files.pythonhosted.org/packages/a0/65/fe1151bcda4a9a039a4ea5dab1440b15bda6ca08f94f5d3721c99db207d8/tree_sitter-0.27.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:0c42d86494bc3832047d66424fde027285f922002be3fddea41091f3f4d6e356", size = 676606, upload-time = "2026-11-23T09:41:30.82Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/4a/ba67ab83d25ce096debaf43aa8d55aba13985f5354cdecc39c8c793b3b65/tree_sitter-0.27.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:94403572638a71500da80b3d001b17f36c503c158ead38f118bbc7994cd3baa9", size = 707930, upload-time = "2026-11-23T09:41:31.811Z" },
+    { url = "https://files.pythonhosted.org/packages/b6/91/5499488a68bcecb76e718aefe4ab3d124b2e4e5d30fab5a6e3d7b0719670/tree_sitter-0.27.0-cp313-cp313-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:09f8f1f9350a710f13db0580fcac1bb3ae263aabf4cf7c1ed39f476b853c8ee8", size = 685943, upload-time = "2026-11-23T09:41:32.758Z" },
+    { url = "https://files.pythonhosted.org/packages/50/4b/6efddee4d015b1b984eab1eefb826724037ae7f83e0ea19e40170d33d05f/tree_sitter-0.27.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:ccedbb12542260634f26eccb47f38bf211ef183d9afbc06665f0ecf81aa44a10", size = 701160, upload-time = "2026-11-23T09:41:34.022Z" },
+    { url = "https://files.pythonhosted.org/packages/02/49/95a9329959ac39215443272a67f36a70d2f4f01df8eb10f8803dc47eb1ed/tree_sitter-0.27.0-cp313-cp313-win_amd64.whl", hash = "sha256:0f0f07dadd989cfc18f58443385f34f14cf71e68921aece953d6c359ddad028e", size = 135817, upload-time = "2026-11-23T09:41:35.091Z" },
+    { url = "https://files.pythonhosted.org/packages/63/7c/e5a984dccd40c57c3ed5604abc9a3507b791d8a29995d6586b7389a73f1c/tree_sitter-0.27.0-cp313-cp313-win_arm64.whl", hash = "sha256:64ef3c1d79b2d958d0aa6dd0b69be23702b5bcafff305e2db15b9cdc9cb63a30", size = 125355, upload-time = "2026-11-23T09:41:35.854Z" },
+    { url = "https://files.pythonhosted.org/packages/e4/54/ca4b337b003d570c68b9c9ff6e8c1dd6229ee8b18500cd184a5ad5aae551/tree_sitter-0.27.0-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:b838aeabce128e395e524c18d7f9d9a8333b1c677abb58c36720f2492b22bd0b", size = 157193, upload-time = "2026-11-23T09:41:36.62Z" },
+    { url = "https://files.pythonhosted.org/packages/63/62/ca5cfde096d97be443e96d5f5e3040a21e7cd66c32ef186292517192a562/tree_sitter-0.27.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:c1a2113437feee15352bfc5cbb0758fa0aeaae20c75e4f281655a885d0a061f1", size = 147634, upload-time = "2026-11-23T09:41:37.674Z" },
+    { url = "https://files.pythonhosted.org/packages/20/d7/f1e6de6b380359cb7b001ca8b2d2196e69f3c1e75fc1e8f063b0703cce80/tree_sitter-0.27.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:bce447eeaa568cde3ccc58e84b5913487a4c6a62da26e3dde29db0c09bbb7002", size = 677704, upload-time = "2026-11-23T09:41:38.53Z" },
+    { url = "https://files.pythonhosted.org/packages/e5/3f/1284fd331f72d4fd6683dc57b26c9bf55297ac8e4570b5c5670ce95473f2/tree_sitter-0.27.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:691f917b6e8d4273cfb7756bdf96ced872bca99cfd0b93563c13177effe1ddc6", size = 708308, upload-time = "2026-11-23T09:41:39.931Z" },
+    { url = "https://files.pythonhosted.org/packages/a5/cc/3dcbcaf2639aadb7a0af4754efc06f1666362e7044dd46b928c7452b7afc/tree_sitter-0.27.0-cp314-cp314-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:4d2e35d8be219b509caa139830651542ca4c288585ecc05d880765fe89a20894", size = 686846, upload-time = "2026-11-23T09:41:40.935Z" },
+    { url = "https://files.pythonhosted.org/packages/b8/ce/a44f8fffb3dcfeac4d5617b00cb3d5347ffaa98d0480475f79d73649b3b4/tree_sitter-0.27.0-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:a5e6c36b3e80532fc8287fb980f37a5b8458016bb727d070ec3891a50b56c5bf", size = 700969, upload-time = "2026-11-23T09:41:41.882Z" },
+    { url = "https://files.pythonhosted.org/packages/19/64/df1ff23d9481b75e608685fdc0eae9fd77f4b745e226f7f96c5533b091a5/tree_sitter-0.27.0-cp314-cp314-win_amd64.whl", hash = "sha256:9fd5b516aa6a499cc7bb43eb6e69694b41b8a09636c9bf201f9227391a013559", size = 139084, upload-time = "2026-11-23T09:41:43.065Z" },
+    { url = "https://files.pythonhosted.org/packages/82/62/efecd469f11ca58a8ff9b4965bac2b00a7a57b5e38387341153f25466362/tree_sitter-0.27.0-cp314-cp314-win_arm64.whl", hash = "sha256:2ad4b625191f2fa0ed8d3a86614fcd0b25414bee3f7a88e4f419e0e79d96ca16", size = 130016, upload-time = "2026-11-23T09:41:43.853Z" },
+    { url = "https://files.pythonhosted.org/packages/46/df/6db3160d133451a2d00ed0e1b45aeefe2f780699a59da7af017b67368e60/tree_sitter-0.27.0-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:e94888debca5e8d8c5e5b14f622f8e9b2770961f2224627ef84b4f622fe46a8b", size = 157194, upload-time = "2026-11-23T09:41:44.694Z" },
+    { url = "https://files.pythonhosted.org/packages/b5/e4/036a919780b185bd551abb2ee088e85190496fff793fc8d1ed29929e05d1/tree_sitter-0.27.0-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:ad52e16a0a66b13b7be2dcd9a14495d89ae02fe1e6ee62e471285a2737b041ac", size = 148259, upload-time = "2026-11-23T09:41:45.487Z" },
+    { url = "https://files.pythonhosted.org/packages/fb/23/b02ec2cc4467b529a4cdb044fd8371caa0fd0b0034880322faa404777c22/tree_sitter-0.27.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:3632532b1c23877bd25af0d2d17532c02df6aeb3f43d68e4ff6bda82c1411c29", size = 682580, upload-time = "2026-11-23T09:41:46.326Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/32/91722212dbc0c606f396c4a1d038031ec67a0ab9e89014557b525eb0563f/tree_sitter-0.27.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:3e2e533c5ea05ecf9c453a6760e3de01cd6c0afa36a8c35f0a17abbcdfe5d059", size = 712946, upload-time = "2026-11-23T09:41:47.29Z" },
+    { url = "https://files.pythonhosted.org/packages/79/b3/e471c1f07420e77266416d072af44f87f25546bca6dd7bf83c121807faf8/tree_sitter-0.27.0-cp315-cp315-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:ec6d8868381b3839e2f11b18c9ef94c0872b2a56edd39f720c63a6ceeb7c4da9", size = 697949, upload-time = "2026-11-23T09:41:48.298Z" },
+    { url = "https://files.pythonhosted.org/packages/f2/2e/90cd719b5475f0bc1f7eb2dc6670415ef1b33af7718932533a868fe353bd/tree_sitter-0.27.0-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:9fe7faa4d7065f7eb82d69bdc4c9f414fe42ef902be387af9bea9f7e5130821b", size = 705754, upload-time = "2026-11-23T09:41:49.153Z" },
+    { url = "https://files.pythonhosted.org/packages/ab/40/65a4d7831a5183a1f1cc168eb97b99f25661799fe5f7247ed931c1512221/tree_sitter-0.27.0-cp315-cp315-win_amd64.whl", hash = "sha256:c6454681c8a2f64a2f78840d064d4972913c750916d2ed0631ece394859bab01", size = 139087, upload-time = "2026-11-23T09:41:50.06Z" },
+    { url = "https://files.pythonhosted.org/packages/13/10/9c81ea8cdeee802de2faf91d1355947195ee3a8d53228bc03cea067f01c3/tree_sitter-0.27.0-cp315-cp315-win_arm64.whl", hash = "sha256:4fc860a9636fa29ee8bf5777e1c5b6537e6c5147c97ef6cb596f0678aeaeaadc", size = 130019, upload-time = "2026-11-23T09:41:50.847Z" },
+]
+
+[[package]]
+name = "tree-sitter-typescript"
+version = "0.23.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/1e/fc/bb52958f7e399250aee093751e9373a6311cadbe76b6e0d109b853757f35/tree_sitter_typescript-0.23.2.tar.gz", hash = "sha256:7b167b5827c882261cb7a50dfa0fb567975f9b315e87ed87ad0a0a3aedb3834d", size = 773053, upload-time = "2024-11-11T02:36:11.396Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/28/95/4c00680866280e008e81dd621fd4d3f54aa3dad1b76b857a19da1b2cc426/tree_sitter_typescript-0.23.2-cp39-abi3-macosx_10_9_x86_64.whl", hash = "sha256:3cd752d70d8e5371fdac6a9a4df9d8924b63b6998d268586f7d374c9fba2a478", size = 286677, upload-time = "2024-11-11T02:35:58.839Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/2f/1f36fda564518d84593f2740d5905ac127d590baf5c5753cef2a88a89c15/tree_sitter_typescript-0.23.2-cp39-abi3-macosx_11_0_arm64.whl", hash = "sha256:c7cc1b0ff5d91bac863b0e38b1578d5505e718156c9db577c8baea2557f66de8", size = 302008, upload-time = "2024-11-11T02:36:00.733Z" },
+    { url = "https://files.pythonhosted.org/packages/96/2d/975c2dad292aa9994f982eb0b69cc6fda0223e4b6c4ea714550477d8ec3a/tree_sitter_typescript-0.23.2-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:4b1eed5b0b3a8134e86126b00b743d667ec27c63fc9de1b7bb23168803879e31", size = 351987, upload-time = "2024-11-11T02:36:02.669Z" },
+    { url = "https://files.pythonhosted.org/packages/49/d1/a71c36da6e2b8a4ed5e2970819b86ef13ba77ac40d9e333cb17df6a2c5db/tree_sitter_typescript-0.23.2-cp39-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:e96d36b85bcacdeb8ff5c2618d75593ef12ebaf1b4eace3477e2bdb2abb1752c", size = 344960, upload-time = "2024-11-11T02:36:04.443Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/cb/f57b149d7beed1a85b8266d0c60ebe4c46e79c9ba56bc17b898e17daf88e/tree_sitter_typescript-0.23.2-cp39-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:8d4f0f9bcb61ad7b7509d49a1565ff2cc363863644a234e1e0fe10960e55aea0", size = 340245, upload-time = "2024-11-11T02:36:06.473Z" },
+    { url = "https://files.pythonhosted.org/packages/8b/ab/dd84f0e2337296a5f09749f7b5483215d75c8fa9e33738522e5ed81f7254/tree_sitter_typescript-0.23.2-cp39-abi3-win_amd64.whl", hash = "sha256:3f730b66396bc3e11811e4465c41ee45d9e9edd6de355a58bbbc49fa770da8f9", size = 278015, upload-time = "2024-11-11T02:36:07.631Z" },
+    { url = "https://files.pythonhosted.org/packages/9f/e4/81f9a935789233cf412a0ed5fe04c883841d2c8fb0b7e075958a35c65032/tree_sitter_typescript-0.23.2-cp39-abi3-win_arm64.whl", hash = "sha256:05db58f70b95ef0ea126db5560f3775692f609589ed6f8dd0af84b7f19f1cbb7", size = 274052, upload-time = "2024-11-11T02:36:09.514Z" },
 ]
 
 [[package]]
