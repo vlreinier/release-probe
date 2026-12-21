@@ -11,7 +11,9 @@ uv run terp deployment render         # the production build files, from deploym
 # who can reach which route, pinned: write it once and commit it
 uv run terp inspect access --app app.main:build --format surface > authz-surface.json
 uv run terp check --budget escape-hatch-budget.json   # the architecture gate; CI runs it inside terp verify --profile full
-uv run terp dev                       # runs the API (:22100); this app has no frontend of its own
+npm --prefix frontend ci              # locked web dependencies
+npm --prefix conformance ci           # locked browser checks
+uv run terp dev                       # start the development services
 ```
 
 Backend commands run through `uv run …` — the `terp` CLI and the project's Python
@@ -31,17 +33,12 @@ image, so what ships is what the gate ran. After changing a dependency, `uv lock
 add`) brings the lock along; a lock left behind fails the build, and `uv run terp verify
 --only locks` names the file and the command before it gets that far.
 
-**This app has no frontend of its own** (an API-only app): its clients are a native app, a
-site built elsewhere or other services, and they reach it through the API. No starter module
-ships — sign-in, admin and audit are wired, and a fresh checkout is gate-green as-is.
-`uv run terp new module <name>` (named after your actual domain) adds the first module:
-model, migration, service, policy and router.
+Open the web URL printed for the checkout. The sign-in screen and the
+authenticated navigation are part of the browser checks. The page carries
+the build version in its `release-probe` meta tag. The suite verifies the
+version and rejects unauthenticated access to the proof endpoint.
 
-`uv run terp dev` refreshes the OpenAPI contract, then runs uvicorn, restarting it when a
-Python source of the app changes; Ctrl+C stops it. It answers on the host port claimed for
-this checkout (`uv run terp ports show` prints it): the same one a workbench and `docker
-compose` use, claimed on first run past any port another application on this machine already
-holds. Without Docker the settings default to an in-memory SQLite database, which the app can
+Without Docker the settings default to an in-memory SQLite database, which the app can
 boot on but no migration can act on — `uv run terp migrate upgrade` refuses it rather than
 report success against a database that disappears with the process. So set
 `DATABASE_URL=sqlite:///./dev.db` in `.env` and run `uv run terp migrate upgrade` once (the
@@ -123,20 +120,11 @@ See `AGENTS.md` and `uv run terp guide` for the authoring rules.
 
 ## Clients
 
-This app has no frontend of its own: a native app, a site built elsewhere or another service
-is its client, and the API is the one surface they share. `uv run terp openapi` writes the
-contract (`openapi.json`) every client types itself from, and `uv run terp verify` holds the
-committed copy to the live app. A browser client on another origin needs its origin in the
-environment's `BACKEND_CORS_ORIGINS`, as a JSON list (`["https://app.your-domain.example"]`,
-never `*`, which is refused): `control_plane/__init__.py` declares
-`CorsPolicy.from_environment()`, which reads it when the app is composed. A native app or a
-server needs nothing. In production the `api` unit is the deployment's only way in and publishes
-`API_PORT` (23200 unless the deployment says otherwise). That port is uvicorn itself, which
-neither terminates TLS nor times out a client that sends its request slowly, so production puts
-a reverse proxy, a load balancer or an ingress in front of it (ADR 0202), counted in
-`trusted_proxy_hops` (`control_plane/__init__.py`). A deploy tool's own edge is not counted
-there: the Terp runner sets `TERP_EDGE_HOPS` on the units it serves through its edge, and the
-framework adds that hop to the count (ADR 0220).
+The production entry point is the `web` service. Its container listens on
+port 8080. The Compose default publishes it on loopback at port 23100.
+Use the same origin for the browser and the API. The web server forwards
+API requests to the internal `api` service. Run the conformance suite
+against the web URL and check the release marker before testing recovery.
 
 ## Prove recovery after a key change
 

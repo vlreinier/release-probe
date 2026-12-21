@@ -6,14 +6,10 @@ row scoping for you, with precise, fixable messages.
 
 ## This project's selections
 
-- **API only** (ADR 0202) — this app has no frontend of its own: its clients are a native
-  app, a site built elsewhere or other services, and the API is the one surface they share
-  (`uv run terp openapi` writes the contract they type themselves from). There is no
-  `frontend/`, no `web` service and no `conformance/` suite; `uv run terp new module <name>`
-  scaffolds the backend slots only. In production the `api` unit is the deployment's only
-  way in and publishes `API_PORT`; a browser client on another origin needs its origin in
-  the environment's `BACKEND_CORS_ORIGINS`, which `CorsPolicy.from_environment()` in
-  `control_plane/__init__.py` reads when the app is composed (never `*`).
+- **Web and API**. The browser app lives in `frontend/`. Production
+  exposes the `web` service, which proxies the API on the same origin.
+  The locked Playwright suite in `conformance/` checks authentication,
+  the build marker and access control on the proof route.
 - No optional capabilities selected — the base profile (auth, identity, users, groups,
   access, audit) only. Add capabilities later by adding the dependency + its
   composition-root wiring (`uv run terp guide capability`).
