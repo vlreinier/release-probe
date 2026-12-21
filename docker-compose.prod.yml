@@ -101,13 +101,6 @@ services:
       - path: .app.api.env
         required: false
     restart: unless-stopped
-    ports:
-      # 23200, not 8000: no web tier fronts this api, so it is the deployment's
-      # only way in (ADR 0202), one range step past the web tier's 23100. A
-      # deployment sets API_PORT explicitly -- this default only decides what a
-      # first `docker compose -f docker-compose.prod.yml up` grabs on a machine
-      # that is also running the developer's own things.
-      - "${TERP_BIND_ADDRESS:-127.0.0.1}:${API_PORT:-23200}:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -121,53 +114,24 @@ services:
       start_period: 30s
     logging: *container-logging
 
-  # Drains the durable outbox until it is stopped (`terp jobs worker --forever`).
-  worker:
-    <<: *backend
-    command: ["terp", "jobs", "worker", "--forever"]
-    env_file:
-      - path: .app.env
-        required: false
-      - path: .app.worker.env
-        required: false
-    init: true
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile.prod
+    image: "release-probe-frontend-prod:${TERP_RELEASE_TAG:?TERP_RELEASE_TAG is required, one new image tag per release}"
     restart: unless-stopped
+    ports:
+      # 23100, not 8080: the same argument as the development file, one range up.
+      # A deployment sets WEB_PORT explicitly -- this default only decides what a
+      # first `docker compose -f docker-compose.prod.yml up` grabs on a machine
+      # that is also running the developer's own things.
+      - "${TERP_BIND_ADDRESS:-127.0.0.1}:${WEB_PORT:-23100}:8080"
     depends_on:
-      db:
+      api:
         condition: service_healthy
-      migrate:
-        condition: service_completed_successfully
-    # Healthy while the heartbeat its loop writes is fresh (ADR 0191). The probe
-    # reads a file in the container, so it needs no HTTP, no database and no app.
     healthcheck:
-      test: ["CMD", "python", "-c", "import json, os, sys, tempfile, time; beat = json.load(open(os.path.join(tempfile.gettempdir(), 'terp-' + sys.argv[1] + '.heartbeat'))); age = time.time() - beat['at']; print(json.dumps({'heartbeat': sys.argv[1], 'age_seconds': round(age, 1), 'stale_after_seconds': beat['stale_after']})); sys.exit(age > beat['stale_after'])", "worker"]
-      interval: 10s
-      timeout: 5s
-      retries: 3
-      start_period: 30s
-    logging: *container-logging
-
-  # Fires the declared schedules until it is stopped (`terp jobs scheduler`).
-  scheduler:
-    <<: *backend
-    command: ["terp", "jobs", "scheduler"]
-    env_file:
-      - path: .app.env
-        required: false
-      - path: .app.scheduler.env
-        required: false
-    init: true
-    restart: unless-stopped
-    depends_on:
-      db:
-        condition: service_healthy
-      migrate:
-        condition: service_completed_successfully
-    # Healthy while the heartbeat its loop writes is fresh (ADR 0191). The probe
-    # reads a file in the container, so it needs no HTTP, no database and no app.
-    healthcheck:
-      test: ["CMD", "python", "-c", "import json, os, sys, tempfile, time; beat = json.load(open(os.path.join(tempfile.gettempdir(), 'terp-' + sys.argv[1] + '.heartbeat'))); age = time.time() - beat['at']; print(json.dumps({'heartbeat': sys.argv[1], 'age_seconds': round(age, 1), 'stale_after_seconds': beat['stale_after']})); sys.exit(age > beat['stale_after'])", "scheduler"]
-      interval: 10s
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/"]
+      interval: 30s
       timeout: 5s
       retries: 3
       start_period: 30s

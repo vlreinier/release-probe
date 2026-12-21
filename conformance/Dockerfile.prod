@@ -1,0 +1,49 @@
+# Rendered by `terp deployment render` from deployment.json (ADR 0187). Where deployment.json
+# says "build": "generated" this file is the generator's: change deployment.json and render
+# again, never this file. Under "build": "own" it is the app's to change.
+#
+# Conformance suite image (ADR 0219): the Playwright tests of conformance/, which the release
+# gate runs in CI, built into an image no unit runs. A runner's verify step starts it against
+# a disposable stack of the release's exact digests, on a network with no route out, gives it
+# the address of the unit it drives and a throwaway administrator, and reads its exit.
+#
+# The base is Playwright's own image, which holds the browsers of one Playwright release and
+# no other. The build refuses a lock whose @playwright/test is another release: its browsers
+# would not be in the image, and the suite would fail on what it cannot launch, not on the app.
+#
+# Layered as the frontend's is: the manifest and the lock first, `npm ci` in a layer of its
+# own, the suite last. No package's lifecycle script runs (`npm ci --ignore-scripts`), and the
+# suite runs as the image's own unprivileged user, which owns the directory it writes its
+# results to.
+#
+# Every base is pinned by digest from terp-arch's base-image table, never by a tag that
+# can move between two builds of one commit; the tag each digest was read from stands
+# above its FROM, and a framework release moves them.
+
+# mcr.microsoft.com/playwright:v1.62.1-noble
+FROM mcr.microsoft.com/playwright@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+
+# The pre-release @terpjs tarballs a checkout vendors under .terp-dist/npm, where
+# package.json names them as file:../.terp-dist/npm/...; the brackets make it a pattern, so a
+# checkout with none copies nothing.
+COPY .terp-dis[t]/np[m] /.terp-dist/npm/
+
+WORKDIR /suite
+RUN chown pwuser:pwuser /suite
+USER pwuser
+
+COPY --chown=pwuser:pwuser conformance/package.json conformance/package-lock.json ./
+RUN npm ci --ignore-scripts --no-audit --no-fund
+
+# The suite's own Playwright must be the one whose browsers the base holds.
+RUN found="$(node -p 'require("./node_modules/@playwright/test/package.json").version')" \
+ && if [ "$found" != "1.62.1" ]; then \
+      echo "conformance/package-lock.json pins @playwright/test $found, and this image holds the browsers of Playwright 1.62.1: pin @playwright/test 1.62.1 in conformance/ (npm --prefix conformance install @playwright/test@1.62.1), or move to a framework release whose base is $found" >&2; \
+      exit 1; \
+    fi
+
+# The suite, last. .dockerignore keeps node_modules and results out.
+COPY --chown=pwuser:pwuser conformance/ ./
+
+ENV CI=1
+CMD ["/suite/node_modules/.bin/playwright", "test"]
