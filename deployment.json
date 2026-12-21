@@ -40,6 +40,15 @@
       "dependsOn": [
         "api"
       ]
+    },
+    {
+      "id": "worker",
+      "role": "worker",
+      "instances": "many",
+      "dependsOn": [
+        "db",
+        "migrate"
+      ]
     }
   ]
 }
