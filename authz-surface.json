@@ -346,6 +346,44 @@
       }
     },
     {
+      "access": null,
+      "endpoints": [
+        {
+          "by_role": {
+            "admin": "allowed",
+            "editor": "rank",
+            "viewer": "rank"
+          },
+          "extra_permissions": [],
+          "methods": [
+            "GET"
+          ],
+          "path": "/api/v1/proofs/",
+          "requirement": "role:admin"
+        },
+        {
+          "by_role": {
+            "admin": "allowed",
+            "editor": "rank",
+            "viewer": "rank"
+          },
+          "extra_permissions": [],
+          "methods": [
+            "POST"
+          ],
+          "path": "/api/v1/proofs/",
+          "requirement": "role:admin"
+        }
+      ],
+      "name": "proofs",
+      "policy": {
+        "authenticated": true,
+        "public": false,
+        "read": "role:admin",
+        "write": "role:admin"
+      }
+    },
+    {
       "access": {
         "assignable": false,
         "label": null,

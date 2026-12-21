@@ -28,9 +28,9 @@ from terp.core import OperationDefinition
 #         id="invoices.approve", label="Approve an invoice"
 #     )
 
-#: Every operation this app's own routes declare. Splatted into the one catalog by
-#: :mod:`control_plane.operations` — so this stays a flat tuple, and a route that
-#: declares an operation missing from it is refused at boot with the id it wanted.
-APP_OPERATIONS: tuple[OperationDefinition, ...] = ()
+PROOF_CREATE = OperationDefinition(id="proofs.create", label="Seal a random recovery marker")
+PROOF_CHECK = OperationDefinition(id="proofs.check", label="Check the restored marker")
 
-__all__ = ["APP_OPERATIONS"]
+APP_OPERATIONS: tuple[OperationDefinition, ...] = (PROOF_CREATE, PROOF_CHECK)
+
+__all__ = ["APP_OPERATIONS", "PROOF_CHECK", "PROOF_CREATE"]

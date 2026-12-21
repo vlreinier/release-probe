@@ -136,3 +136,13 @@ a reverse proxy, a load balancer or an ingress in front of it (ADR 0202), counte
 `trusted_proxy_hops` (`control_plane/__init__.py`). A deploy tool's own edge is not counted
 there: the Terp runner sets `TERP_EDGE_HOPS` on the units it serves through its edge, and the
 framework adds that hop to the count (ADR 0220).
+
+## Prove recovery after a key change
+
+On an empty, disposable database, an administrator calls `POST /api/v1/proofs/`
+once with no body. The service seals a fresh random marker and returns a count
+of one and its SHA-256 digest. Check `GET /api/v1/proofs/` before backup and
+again on the replacement host after the framework has re-sealed the rows.
+Both reads must match the original nonempty digest and count. The check fails
+closed on missing, duplicate, damaged or fallback-only data. Neither route
+returns the marker or its stored ciphertext. The fixture accepts no user data.
