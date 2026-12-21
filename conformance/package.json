@@ -1,0 +1,16 @@
+{
+  "name": "release-probe-conformance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Release Probe — Playwright end-to-end conformance over a running stack.",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@terpjs/conformance": "^0.52.0",
+    "@types/node": "^22.10.0"
+  }
+}

@@ -41,3 +41,40 @@ updates:
     groups:
       python-deps:
         patterns: ["*"]
+
+  # Both manifests that pin `@terpjs/*`: the app's frontend and the conformance
+  # suite beside it. A bump to one and not the other is a mixed install, which
+  # `terp verify`'s platform-install check refuses.
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+    groups:
+      frontend-deps:
+        patterns: ["*"]
+    ignore:
+      # TypeScript 7 is the native compiler, and this frontend cannot take it yet:
+      # typescript-eslint, which your boundary linter runs on, declares
+      # `typescript: ">=4.8.4 <6.1.0"`, so the install fails outright. A grouped
+      # update is all-or-nothing, so without this line that one major would hold
+      # every routine frontend update hostage each week. Terp moves the template's
+      # TypeScript when its own toolchain can; delete this line when that release
+      # arrives, not before.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: npm
+    directory: /conformance
+    schedule:
+      interval: weekly
+    groups:
+      conformance-deps:
+        patterns: ["*"]
+    # Not Playwright. Terp Studio runs this suite with the browser of one Playwright release,
+    # baked into its image, and a test run downloads no browser: a newer @playwright/test
+    # finds none there and every test fails. conformance/package.json pins that release
+    # exactly (1.62.1); move it only together with Studio's PLAYWRIGHT_VERSION.
+    ignore:
+      - dependency-name: "@playwright/test"
+      - dependency-name: playwright
+      - dependency-name: playwright-core

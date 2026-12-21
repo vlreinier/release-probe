@@ -4,13 +4,13 @@
 #   terp docker dev              # (or: docker compose watch) build, migrate, seed, then run
 #
 # Topology: Postgres (prod-parity DB) -> one-shot migrate -> one-shot seed -> the API
-# (uvicorn), which is this app's whole surface: it has no frontend of its own (ADR 0202).
-# App source is bind-mounted straight from the checkout (uvicorn --reload, polling —
-# reliable on every filesystem); dependency/manifest changes rebuild via compose watch.
+# (uvicorn) and the frontend (Vite). App and frontend source are bind-mounted straight
+# from the checkout (uvicorn --reload + Vite HMR, both polling — reliable on every
+# filesystem); dependency/manifest changes rebuild via compose watch.
 #
-# A dependency change (`uv add`) rebuilds the image and every service that runs it comes
-# back up on the new one; a settings change (`.app.env`, `.env`) is applied by
-# `terp docker dev` itself (`terp guide environment`).
+# A dependency change (`uv add`, `npm install <pkg>`) rebuilds an image and every service
+# that runs it comes back up on the new one; a settings change (`.app.env`, `.env`) is
+# applied by `terp docker dev` itself (`terp guide environment`).
 name: release-probe
 
 # Shared backend definition — migrate / seed / api run the same image. Only `migrate`
@@ -201,6 +201,87 @@ services:
       timeout: 5s
       retries: 3
       start_period: 30s
+    logging: *container-logging
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: release-probe-frontend
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
+    environment:
+      TERP_API_PROXY: http://api:8000
+      # Poll the bind-mounted source (no inotify across Desktop/volume mounts).
+      TERP_DEV_FORCE_POLLING: "true"
+      # Who may embed this dev server in an iframe (frontend/vite.config.ts).
+      # Empty — the default, and what a hand-run `terp docker dev` gets — means
+      # `frame-ancestors 'none'`. A workbench that shows this app in a preview
+      # pane exports its OWN browser origin here before starting the stack;
+      # nothing inside the app can grant it, and nothing else needs to.
+      TERP_DEV_FRAME_ANCESTORS: ${TERP_DEV_FRAME_ANCESTORS:-}
+    ports:
+      # 21100, not 5173 -- see the api service's note on the port range, and on
+      # why this is required rather than defaulted.
+      - "127.0.0.1:${WEB_PORT:?unset - run 'terp ports assign' to claim a host port pair for this checkout}:5173"
+    healthcheck:
+      # Vite answers its root as soon as the port binds — which is BEFORE
+      # dependency pre-bundling settles, and a request during that window can
+      # still 504. This is therefore the LIVENESS question ("is a dev server
+      # there?"), not a readiness one; a workbench that has to know the page
+      # will actually render asks the app, which answers only once it has
+      # mounted. What this buys is what compose itself needs: `up --wait` and
+      # `depends_on: service_healthy` get a signal for the frontend, exactly as
+      # they already have for `db` and `api`.
+      #
+      # Node, not wget or curl: this image is `node:24-slim`, which ships
+      # neither. Using the runtime that is guaranteed present is the same
+      # reasoning that has the `api` healthcheck reach for `python`.
+      test: ["CMD", "node", "-e", "fetch('http://localhost:5173/').then(() => process.exit(0), () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    volumes:
+      # The WHOLE frontend, not just src/. `main.tsx` imports `../layout-contract.json`
+      # and `../i18n.json`, which sit one level ABOVE src/ -- so with only src/ mounted
+      # Vite resolved both to the copies baked into the image at build time, and editing
+      # nav groups, shell density, the default theme or the locale set changed nothing in
+      # the running stack, with no error anywhere. `vite.config.ts` and `tsconfig.json`
+      # were frozen the same way.
+      #
+      # Worse than invisible: the boundary lint reads the declaration from the CHECKOUT,
+      # so the file a check passes on and the file the app runs on could differ while the
+      # toolchain stayed green.
+      #
+      # The mask over node_modules is not optional. Without it a `node_modules` in the
+      # checkout (a host `npm install`) shadows the image's, and a dependency built for
+      # the developer's own platform is handed to a Linux container -- Vite then fails on
+      # a native binding with an error that names neither the mount nor the cause.
+      #
+      # A `tmpfs`, and never a volume. The image installs its dependencies one level up
+      # (`/app/node_modules`, see frontend/Dockerfile), so this directory holds nothing
+      # the app needs and the mask only has to hide. An anonymous volume here was seeded
+      # from the image once and then REUSED by every recreate, so after a dependency bump
+      # the rebuilt image had the new tree and the container kept running the old one --
+      # silently, and `watch`'s rebuild below could not reach it. A tmpfs is empty on
+      # every start, so there is nothing for a recreate to carry forward.
+      - ${TERP_DEV_HOST_ROOT:-.}/frontend:/app/frontend
+      - type: tmpfs
+        target: /app/frontend/node_modules
+    depends_on:
+      - api
+    develop:
+      watch:
+        # A rebuild here recreates `web` and nothing else -- as long as every container
+        # was created by this same `watch`. A watch converges the whole stack against the
+        # configuration it loaded at its start and recreates, without starting, every
+        # service that disagrees: one that outlived a settings change, or -- on Compose
+        # v2, which hashes an `env_file` service differently under `up` -- one that an
+        # `up -d` beside it created. Either way the frontend rebuild took the backend
+        # down. `terp docker dev` starts watch again when a file it loaded changes and
+        # never runs `up` beside it; driving compose by hand, do the same.
+        - action: rebuild
+          path: frontend/package.json
     logging: *container-logging
 
 volumes:

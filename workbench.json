@@ -35,6 +35,11 @@
   },
   "services": [
     {
+      "role": "web",
+      "service": "web",
+      "hostPortEnv": "WEB_PORT"
+    },
+    {
       "role": "api",
       "service": "api",
       "hostPortEnv": "API_PORT",
@@ -54,6 +59,7 @@
     }
   ],
   "env": {
-    "sourceRoot": "TERP_DEV_HOST_ROOT"
+    "sourceRoot": "TERP_DEV_HOST_ROOT",
+    "frameAncestors": "TERP_DEV_FRAME_ANCESTORS"
   }
 }

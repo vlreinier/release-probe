@@ -35,21 +35,10 @@
       ]
     },
     {
-      "id": "worker",
-      "role": "worker",
-      "instances": "many",
+      "id": "web",
+      "role": "web",
       "dependsOn": [
-        "db",
-        "migrate"
-      ]
-    },
-    {
-      "id": "scheduler",
-      "role": "scheduler",
-      "instances": "one",
-      "dependsOn": [
-        "db",
-        "migrate"
+        "api"
       ]
     }
   ]

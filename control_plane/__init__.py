@@ -42,23 +42,30 @@ control_plane = ControlPlane(
         # that names none serves no cross-origin access, which is what this app needs until
         # a client on another origin exists.
         cors=CorsPolicy.from_environment(),
-        # Zero in EVERY environment, because this app has no proxy of its own (ADR 0202):
-        # `docker-compose.prod.yml` publishes `api` directly, nothing in the profile
-        # appends to `X-Forwarded-For`, and a trusted hop would let a caller put whatever
-        # they like in that header — not merely stepping out of their own rate-limit
-        # bucket but attributing their requests to somebody else's address, which
-        # poisons the login lockout and the OIDC callback throttle too. Zero is the
-        # platform default precisely because an undeclared forwarding header is
-        # attacker-supplied.
+        # One hop IN PRODUCTION, because that is the stack that has one:
+        # `docker-compose.prod.yml` puts the `web` container in front and its nginx
+        # appends the caller to `X-Forwarded-For`, and `api` publishes no port of its
+        # own, so the proxy is the only way in. Leaving this at the platform's 0 there
+        # would resolve every caller to the proxy's address, making the rate limit and
+        # every other per-caller control one shared bucket for the whole deployment —
+        # symptom: intermittent 429s under ordinary load, which reads as a limit set too
+        # low rather than as this line.
         #
-        # Production expects one in front of `api` (ADR 0202): uvicorn alone neither
-        # terminates TLS nor times out a client that sends its request slowly. Count the
-        # hops you put there (a load balancer, an ingress, a CDN) in production only; the
-        # DEV stack publishes `api` directly whatever stands in front of production.
+        # Zero everywhere else, because the DEV stack is a different shape: it publishes
+        # `api` directly on `${API_PORT}` *as well as* running `web`. A request can
+        # therefore arrive without passing any proxy, and a trusted hop would let that
+        # caller put whatever they like in `X-Forwarded-For` — not merely stepping out of
+        # their own rate-limit bucket but attributing their requests to somebody else's
+        # address, which poisons the login lockout and the OIDC callback throttle too.
+        # Zero is the platform default precisely because an undeclared forwarding header
+        # is attacker-supplied.
+        #
+        # Change the production side if you put another proxy (a load balancer, an
+        # ingress, a CDN) in front of `web`; that is a count of hops, not a boolean.
         # Never count a deploy tool's own edge: the Terp runner sets TERP_EDGE_HOPS on
         # the units it serves through its edge, and create_app adds that hop to this
         # count (ADR 0220).
-        trusted_proxy_hops=0,
+        trusted_proxy_hops=1 if get_settings().is_production else 0,
         # Production declares no override, so the auth mount keeps whatever the platform
         # decides `RateLimit.credentials()` should be. Outside it, the credential family
         # gets a bucket a conformance suite can finish inside.

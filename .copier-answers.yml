@@ -7,7 +7,8 @@
 _commit: v0.52.0
 _src_path: _tmpl/repo
 deploy_build: generated
-frontend: false
+frontend: true
+layout: blank
 project_name: Release Probe
 project_slug: release-probe
 use_events: false
