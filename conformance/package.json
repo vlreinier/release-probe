@@ -11,6 +11,6 @@
   "devDependencies": {
     "@playwright/test": "1.62.1",
     "@terpjs/conformance": "^0.53.0",
-    "@types/node": "^22.10.0"
+    "@types/node": "^26.6.12"
   }
 }
